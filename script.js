@@ -18,15 +18,15 @@ const searchBtn = document.getElementById("search_btn");
 const searchResult = document.getElementById("search_result");
 
 const gamesList = [
-  "assassin's creed",
-  "cyberpunk 2077",
-  "god of war",
-  "gta 6",
-  "bully",
-  "pubg",
-  "warframe",
-  "lost ark",
-  "apex legends",
+  "Assassin's Creed",
+  "Cyberpunk 2077",
+  "God of War",
+  "GTA 6",
+  "Bully",
+  "PUBG",
+  "Warframe",
+  "Lost Ark",
+  "Apex Legends",
 ];
 
 function checkGame() {
@@ -38,11 +38,13 @@ function checkGame() {
     return;
   }
 
-  if (gamesList.includes(value)) {
-    searchResult.textContent = " Game found ✓";
+  const match = gamesList.find((game) => game.toLowerCase().startsWith(value));
+
+  if (match) {
+    searchResult.textContent = `${match} ✓ Found`;
     searchResult.className = "p6 found";
   } else {
-    searchResult.textContent = "Game not found. Try another game! ✗ ";
+    searchResult.textContent = "Game not found. Try another game! ✗";
     searchResult.className = "p6 notfound";
   }
 }
